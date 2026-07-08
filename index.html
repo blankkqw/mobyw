@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mObywatel</title>
+    <style>
+        body { background-color: #eef2f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .container { background: white; width: 100%; max-width: 400px; padding: 25px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        h1 { color: #0056b3; text-align: center; font-size: 1.4rem; margin-bottom: 25px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.75rem; color: #888; margin-bottom: 5px; text-transform: uppercase; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 12px; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 15px; background: #0056b3; color: white; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #view { display: none; }
+        .photo-box { width: 120px; height: 120px; border-radius: 50%; background: #ccc; margin: 0 auto 20px; overflow: hidden; }
+        .data-item { margin-bottom: 15px; border-bottom: 1px solid #f0f0f0; padding-bottom: 5px; }
+        .val { font-weight: 600; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="form">
+    <h1>mObywatel - Konfigurator</h1>
+    <div class="input-group"><label>Zdjęcie</label><input type="file" id="photoIn"></div>
+    <div class="input-group"><input type="text" id="nameIn" placeholder="Imię i nazwisko"></div>
+    <div class="input-group"><input type="text" id="peselIn" placeholder="PESEL"></div>
+    <div class="input-group"><input type="text" id="birthIn" placeholder="Data urodzenia"></div>
+    <div class="input-group"><input type="text" id="cityIn" placeholder="Miasto"></div>
+    <div class="input-group"><input type="text" id="citizenIn" placeholder="Obywatelstwo"></div>
+    <button onclick="generate()">Generuj</button>
+</div>
+
+<div class="container" id="view">
+    <h1>mObywatel</h1>
+    <div class="photo-box" id="showPhoto"></div>
+    <div class="data-item"><label>Imię i nazwisko</label><div class="val" id="showName"></div></div>
+    <div class="data-item"><label>PESEL</label><div class="val" id="showPesel"></div></div>
+    <div class="data-item"><label>Data urodzenia</label><div class="val" id="showBirth"></div></div>
+    <div class="data-item"><label>Miasto</label><div class="val" id="showCity"></div></div>
+    <div class="data-item"><label>Obywatelstwo</label><div class="val" id="showCitizen"></div></div>
+    <button onclick="location.reload()">Reset</button>
+</div>
+
+<script>
+    function generate() {
+        document.getElementById('showName').innerText = document.getElementById('nameIn').value;
+        document.getElementById('showPesel').innerText = document.getElementById('peselIn').value;
+        document.getElementById('showBirth').innerText = document.getElementById('birthIn').value;
+        document.getElementById('showCity').innerText = document.getElementById('cityIn').value;
+        document.getElementById('showCitizen').innerText = document.getElementById('citizenIn').value;
+        
+        const file = document.getElementById('photoIn').files[0];
+        if(file) {
+            const reader = new FileReader();
+            reader.onload = e => document.getElementById('showPhoto').innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit:cover;">`;
+            reader.readAsDataURL(file);
+        }
+        document.getElementById('form').style.display = 'none';
+        document.getElementById('view').style.display = 'block';
+    }
+</script>
+</body>
+</html>
